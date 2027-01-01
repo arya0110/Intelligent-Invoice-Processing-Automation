@@ -164,3 +164,49 @@ def test_invalid_validation_status(client):
 
     assert response.status_code == 400
     assert response.json["status"] == "error"
+
+
+def test_missing_request_body(client):
+
+    api, folders = client
+
+    response = api.post(
+        "/process",
+        data="",
+        content_type="application/json"
+    )
+
+    assert response.status_code == 400
+    assert response.json["status"] == "error"
+
+
+def test_unsupported_file_extension(client):
+
+    api, folders = client
+
+    response = api.post(
+        "/finalize",
+        json={
+            "file_name": "invoice.txt",
+            "validation_status": "APPROVED"
+        }
+    )
+
+    assert response.status_code == 400
+    assert response.json["status"] == "error"
+
+
+def test_path_traversal_rejected(client):
+
+    api, folders = client
+
+    response = api.post(
+        "/finalize",
+        json={
+            "file_name": "../outside.pdf",
+            "validation_status": "APPROVED"
+        }
+    )
+
+    assert response.status_code == 400
+    assert response.json["status"] == "error"
