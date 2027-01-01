@@ -169,7 +169,7 @@ The initial pytest validation suite contains seven unit tests covering the core 
 | Incorrect invoice total | PASS |
 | Invalid VAT rate | PASS |
 
-**Recorded test result: 7 passed.**
+**Recorded test result: 14 passed.**
 
 ![Pytest Results](screenshots/07_pytest_results.png)
 
