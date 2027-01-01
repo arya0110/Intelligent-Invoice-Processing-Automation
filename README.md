@@ -1,4 +1,5 @@
 # Intelligent Invoice Processing & Approval Automation
+![CI](https://github.com/arya0110/Intelligent-Invoice-Processing-Automation/actions/workflows/tests.yml/badge.svg)
 
 **An end-to-end business process automation project built using Python, n8n, Flask, SQLite and Streamlit.**
 
