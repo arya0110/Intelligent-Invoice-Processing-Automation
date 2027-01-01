@@ -1,528 +1,347 @@
+# Intelligent Invoice Processing & Approval Automation
 
+**An end-to-end business process automation project built using Python, n8n, Flask, SQLite and Streamlit.**
 
-\# Intelligent Invoice Processing \& Approval Automation
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![Flask](https://img.shields.io/badge/API-Flask-black)
+![n8n](https://img.shields.io/badge/Automation-n8n-orange)
+![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
+![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red)
+![Pytest](https://img.shields.io/badge/Testing-pytest-green)
 
+---
 
+## 1. Project Overview
 
-\*\*An end-to-end business process automation project built using Python, n8n, Flask, SQLite and Streamlit.\*\*
+Manual invoice processing often involves repetitive data entry, financial verification, duplicate detection and exception handling.
 
+This project demonstrates an automated invoice-processing pipeline that extracts information from PDF invoices, validates financial data, detects duplicates, stores records and routes invoices according to their validation results.
 
+The objective is to demonstrate how document processing, workflow automation, database management and software testing can work together in a practical business application.
 
-\[!\[Python](https://img.shields.io/badge/Python-3.13-blue)]()
+## 2. Dashboard Preview
 
-\[!\[Flask](https://img.shields.io/badge/API-Flask-black)]()
+The application provides a centralized dashboard for monitoring invoice-processing activities, financial information and exceptions.
 
-\[!\[n8n](https://img.shields.io/badge/Automation-n8n-orange)]()
+![Invoice Automation Dashboard](screenshots/01_dashboard_overview.png)
 
-\[!\[SQLite](https://img.shields.io/badge/Database-SQLite-blue)]()
+### Dashboard Highlights
 
-\[!\[Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red)]()
+- Invoice processing KPIs
+- Approved, duplicate and manual-review counts
+- Supplier invoice value analytics
+- Searchable invoice register
+- Exception management
+- Processing audit trail
+- CSV invoice register export
 
-\[!\[Pytest](https://img.shields.io/badge/Testing-pytest-green)]()
+## 3. Key Features
 
+- PDF invoice text extraction using pypdf.
+- Supplier and invoice information identification.
+- Configurable VAT-rate validation.
+- VAT calculation and invoice-total verification.
+- Duplicate invoice detection using supplier and invoice number.
+- Missing-field detection.
+- Automated three-way invoice routing.
+- REST API integration using Flask.
+- SQLite database and processing audit logs.
+- Interactive Streamlit dashboard.
+- Automatic invoice file movement.
+- Repeat-request handling for previously processed invoices.
+- Automated validation testing using pytest.
 
+## 4. System Architecture
 
-\## Project Overview
-
-
-
-Manual invoice processing often involves repetitive data entry,
-
-financial verification, duplicate detection and exception handling.
-
-
-
-This project demonstrates an automated invoice-processing pipeline
-
-that extracts information from PDF invoices, validates financial
-
-data, detects duplicates, stores records and routes invoices
-
-according to their validation results.
-
-
-
-\## Dashboard Preview
-
-
-
-!\[Invoice Automation Dashboard](screenshots/01\_dashboard\_overview.png)
-
-
-
-\## Key Features
-
-
-
-\- PDF invoice text extraction using pypdf.
-
-\- Supplier and invoice information identification.
-
-\- Configurable VAT-rate validation.
-
-\- VAT calculation and invoice-total verification.
-
-\- Duplicate invoice detection.
-
-\- Missing-field detection.
-
-\- Automated three-way invoice routing.
-
-\- REST API integration using Flask.
-
-\- SQLite database and processing audit logs.
-
-\- Interactive Streamlit dashboard.
-
-\- CSV invoice register export.
-
-\- Automated validation testing using pytest.
-
-\- Repeat-request handling for previously processed files.
-
-
-
-\## System Architecture
-
-
+The system combines Python processing, Flask API communication, n8n workflow orchestration and SQLite persistence.
 
 ```mermaid
-
 flowchart TD
-
-&#x20;   A\[Incoming PDF Invoice] --> B\[n8n Local File Trigger]
-
-&#x20;   B --> C\[Flask REST API]
-
-&#x20;   C --> D\[Python PDF Extraction]
-
-&#x20;   D --> E\[Invoice Validation Engine]
-
-&#x20;   E --> F\[SQLite Database]
-
-&#x20;   E --> G\[n8n Switch]
-
-&#x20;   G --> H\[APPROVED]
-
-&#x20;   G --> I\[DUPLICATE]
-
-&#x20;   G --> J\[MANUAL REVIEW]
-
-&#x20;   H --> K\[processed]
-
-&#x20;   I --> L\[rejected]
-
-&#x20;   J --> M\[manual\_review]
-
-&#x20;   F --> N\[Streamlit Dashboard]
-
+    A[Incoming PDF Invoice] --> B[n8n Local File Trigger]
+    B --> C[Flask REST API]
+    C --> D[Python PDF Extraction]
+    D --> E[Invoice Validation Engine]
+    E --> F[SQLite Database]
+    E --> G[n8n Switch]
+    G --> H[APPROVED]
+    G --> I[DUPLICATE]
+    G --> J[MANUAL REVIEW]
+    H --> K[processed]
+    I --> L[rejected]
+    J --> M[manual_review]
+    F --> N[Streamlit Dashboard]
 ```
 
-
-
-\## Technology Stack
-
-
+## 5. Technology Stack
 
 | Technology | Purpose |
-
 |---|---|
-
 | Python | Core processing and validation |
-
 | pypdf | PDF text extraction |
-
 | ReportLab | Synthetic invoice generation |
-
 | Flask | REST API |
-
 | n8n | Workflow automation |
-
 | SQLite | Persistent data storage |
-
 | Streamlit | Management dashboard |
-
 | Pandas | Data analysis |
-
 | Pytest | Automated testing |
 
+## 6. Invoice Validation
 
-
-\## Invoice Validation
-
-
-
-The system applies configurable business rules to identify:
-
-
+The system applies configurable business rules to identify invoice errors and exceptions.
 
 | Validation | Example |
-
 |---|---|
-
 | Missing supplier | Supplier name unavailable |
-
 | Missing invoice number | Invoice identifier unavailable |
-
 | Duplicate invoice | Same supplier and invoice number |
-
 | VAT mismatch | Incorrect calculated VAT |
-
-| Total mismatch | Incorrect net plus VAT |
-
+| Total mismatch | Incorrect net amount plus VAT |
 | Invalid VAT rate | Rate outside configured allowlist |
 
+### Automated Routing
 
+Invoices are automatically classified into three categories:
 
-Invoices are routed into three categories:
+| Validation Status | Destination | Action |
+|---|---|---|
+| APPROVED | `processed/` | Move approved invoice |
+| DUPLICATE | `rejected/` | Isolate duplicate invoice |
+| MANUAL_REVIEW | `manual_review/` | Flag for human inspection |
 
+## 7. Dashboard Features
 
+### 7.1 System Overview
 
-\- \*\*APPROVED:\*\* processed/
+Provides an overview of invoice-processing performance through KPI cards and analytics.
 
-\- \*\*DUPLICATE:\*\* rejected/
+![Dashboard Overview](screenshots/01_dashboard_overview.png)
 
-\- \*\*MANUAL\_REVIEW:\*\* manual\_review/
+### 7.2 Invoice Register
 
+Displays invoice details, supplier information, invoice numbers, financial values and validation status.
 
+![Invoice Register](screenshots/02_invoice_register.png)
 
-\## Dashboard Features
+### 7.3 Exception Management
 
+Identifies invoices requiring attention and displays their detected validation issues.
 
+![Exception Management](screenshots/03_exception_management.png)
 
-\### System Overview
+### 7.4 Processing Audit Trail
 
+Maintains a record of processing events, invoice filenames, detected issues and timestamps.
 
+![Processing Audit Trail](screenshots/04_audit_trail.png)
 
-!\[Dashboard Overview](screenshots/01\_dashboard\_overview.png)
+## 8. n8n Workflow Automation
 
+The n8n workflow monitors the incoming folder and coordinates the invoice-processing pipeline.
 
+Workflow sequence:
 
-\### Invoice Register
+1. Detect a newly added PDF.
+2. Extract the filename from the incoming file path.
+3. Send a processing request to the Flask API.
+4. Receive the validation result.
+5. Route the invoice through the Switch node.
+6. Send the invoice to the appropriate destination.
+7. Record processing information in SQLite.
 
+![n8n Workflow](screenshots/05_n8n_workflow.png)
 
+### Successful Workflow Execution
 
-!\[Invoice Register](screenshots/02\_invoice\_register.png)
+![Successful Execution](screenshots/06_successful_execution.png)
 
+## 9. Automated Testing
 
-
-\### Exception Management
-
-
-
-!\[Exception Management](screenshots/03\_exception\_management.png)
-
-
-
-\### Processing Audit Trail
-
-
-
-!\[Audit Trail](screenshots/04\_audit\_trail.png)
-
-
-
-\## n8n Automation
-
-
-
-The workflow monitors an incoming folder, calls the Flask processing API,
-
-routes invoices based on validation status and moves files to their
-
-respective destination folders.
-
-
-
-!\[n8n Workflow](screenshots/05\_n8n\_workflow.png)
-
-
-
-\### Successful Execution
-
-
-
-!\[Workflow Execution](screenshots/06\_successful\_execution.png)
-
-
-
-\## Automated Testing
-
-
-
-The initial pytest validation suite contains seven unit tests.
-
-
+The initial pytest validation suite contains seven unit tests covering the core invoice-validation rules.
 
 | Test Case | Result |
-
 |---|---|
-
 | Valid invoice approval | PASS |
-
-| Duplicate detection | PASS |
-
+| Duplicate invoice detection | PASS |
 | Missing supplier | PASS |
-
 | Missing invoice number | PASS |
-
 | Incorrect VAT calculation | PASS |
-
 | Incorrect invoice total | PASS |
-
 | Invalid VAT rate | PASS |
 
+**Recorded test result: 7 passed.**
 
+![Pytest Results](screenshots/07_pytest_results.png)
 
-\*\*Recorded result: 7 passed.\*\*
-
-
-
-!\[Pytest Results](screenshots/07\_pytest\_results.png)
-
-
-
-\## Installation and Setup
-
-
-
-\### 1. Clone the repository
-
-
+Run the test suite using:
 
 ```bash
+python -m pytest tests/ -v
+```
 
+## 10. Installation and Setup
+
+### Prerequisites
+
+- Python 3.13
+- Node.js
+- npm
+- n8n
+- Git
+
+### Step 1: Clone the repository
+
+```bash
 git clone https://github.com/arya0110/Intelligent-Invoice-Processing-Automation.git
 
 cd Intelligent-Invoice-Processing-Automation
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
+### Step 2: Create a virtual environment
 
 ```bash
-
 python -m venv .venv
-
 ```
-
-
 
 Activate on Windows:
 
-
-
 ```cmd
-
-.venv\\Scripts\\activate
-
+.venv\Scripts\activate
 ```
 
-
-
-\### 3. Install dependencies
-
-
+### Step 3: Install dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-
-
-\### 4. Generate sample invoices
-
-
+### Step 4: Generate sample invoices
 
 ```bash
-
-python scripts/generate\_invoices.py
-
+python scripts/generate_invoices.py
 ```
 
-
-
-\### 5. Extract invoice information
-
-
+### Step 5: Extract invoice information
 
 ```bash
-
-python scripts/extract\_invoices.py
-
+python scripts/extract_invoices.py
 ```
 
-
-
-\### 6. Validate invoices
-
-
+### Step 6: Validate invoices
 
 ```bash
-
-python scripts/validate\_invoices.py
-
+python scripts/validate_invoices.py
 ```
 
-
-
-\### 7. Initialize the database
-
-
+### Step 7: Initialize the database
 
 ```bash
-
-python scripts/database\_manager.py
-
+python scripts/database_manager.py
 ```
 
-
-
-\### 8. Start the Flask API
-
-
+### Step 8: Start the Flask API
 
 ```bash
-
 python scripts/app.py
-
 ```
 
+The API runs locally at:
 
+`http://127.0.0.1:5000`
 
-\### 9. Launch the dashboard
+Health endpoint:
 
+`http://127.0.0.1:5000/health`
 
+### Step 9: Launch the Streamlit dashboard
 
-In another terminal:
-
-
+Open another terminal, activate the virtual environment and run:
 
 ```bash
-
 streamlit run dashboard/app.py
-
 ```
 
+The dashboard is available at:
 
+`http://localhost:8501`
 
-\### 10. Run automated tests
+### Step 10: Configure n8n
 
+Import the workflow JSON from:
 
+`workflows/invoice_processing_workflow.json`
 
-```bash
+Configure the Local File Trigger to monitor the project's `incoming` directory.
 
-python -m pytest tests/ -v
+Keep the Flask API running while executing the workflow.
 
-```
+The exported workflow may require adjustment of local folder paths and HTTP endpoints when used on another computer.
 
-
-
-\## Project Structure
-
-
+## 11. Project Structure
 
 ```text
-
 Invoice-Processing-Automation/
-
+│
 ├── dashboard/
-
 │   └── app.py
-
+│
 ├── database/
-
+│
 ├── docs/
-
+│
 ├── incoming/
-
 ├── invoices/
-
-├── manual\_review/
-
+├── manual_review/
 ├── processed/
-
 ├── rejected/
-
+│
 ├── screenshots/
-
+│   ├── 01_dashboard_overview.png
+│   ├── 02_invoice_register.png
+│   ├── 03_exception_management.png
+│   ├── 04_audit_trail.png
+│   ├── 05_n8n_workflow.png
+│   ├── 06_successful_execution.png
+│   └── 07_pytest_results.png
+│
 ├── scripts/
-
 │   ├── app.py
-
-│   ├── database\_manager.py
-
-│   ├── extract\_invoices.py
-
-│   ├── generate\_invoices.py
-
-│   └── validate\_invoices.py
-
+│   ├── create_route_test.py
+│   ├── database_manager.py
+│   ├── extract_invoices.py
+│   ├── generate_invoices.py
+│   └── validate_invoices.py
+│
 ├── tests/
-
-│   └── test\_validation.py
-
+│   └── test_validation.py
+│
 ├── workflows/
-
+│   └── invoice_processing_workflow.json
+│
 ├── .gitignore
-
 ├── README.md
-
 └── requirements.txt
-
 ```
 
+## 12. Technical Scope and Limitations
 
+- Uses synthetic training invoices and fictional supplier data.
+- PDF extraction currently targets text-based PDFs; scanned documents require OCR.
+- VAT rates are configured project validation rules, not a complete German tax-compliance engine.
+- Flask runs locally using its development server.
+- Production deployment would require additional authentication, security controls, monitoring and operational safeguards.
+- The initial automated test suite contains seven validation unit tests. API and broader integration testing can be extended.
 
-\## Technical Scope and Limitations
+## 13. Author
 
+**Arya Rahul Jagtap**
 
+GitHub: [arya0110](https://github.com/arya0110)
 
-\- Uses synthetic training invoices and fictional supplier data.
+### Project Repository
 
-\- PDF extraction currently targets text-based PDFs; scanned documents
+[Intelligent Invoice Processing & Approval Automation](https://github.com/arya0110/Intelligent-Invoice-Processing-Automation)
 
-&#x20; require OCR.
+---
 
-\- VAT rates are configured project validation rules, not a complete
-
-&#x20; German tax-compliance engine.
-
-\- Flask runs locally using its development server.
-
-\- Production deployment would require additional security,
-
-&#x20; authentication, monitoring and operational controls.
-
-\- Seven initial unit tests cover the core validation rules;
-
-&#x20; API and integration testing can be extended.
-
-
-
-\## Author
-
-
-
-\*\*Arya Rahul Jagtap\*\*
-
-
-
-GitHub: https://github.com/arya0110
-
-
-
-Project Repository:
-
-
-
-https://github.com/arya0110/Intelligent-Invoice-Processing-Automation
-
-
-
+*Developed as a personal project demonstrating Python development, business process automation, REST API integration, data validation, dashboard development and software quality assurance.*
