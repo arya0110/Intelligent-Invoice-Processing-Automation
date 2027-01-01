@@ -155,29 +155,42 @@ Workflow sequence:
 
 ![Successful Execution](screenshots/06_successful_execution.png)
 
+
 ## 9. Automated Testing
 
-The initial pytest validation suite contains seven unit tests covering the core invoice-validation rules.
+The project includes 14 automated tests using pytest, covering invoice validation, API behaviour, file management and error handling.
 
-| Test Case | Result |
-|---|---|
-| Valid invoice approval | PASS |
-| Duplicate invoice detection | PASS |
-| Missing supplier | PASS |
-| Missing invoice number | PASS |
-| Incorrect VAT calculation | PASS |
-| Incorrect invoice total | PASS |
-| Invalid VAT rate | PASS |
+| Test Category | Tests | Result |
+|---|---:|---|
+| Invoice validation | 7 | PASS |
+| Flask API and file movement | 7 | PASS |
+| **Total** | **14** | **14 PASSED** |
 
-**Recorded test result: 14 passed.**
+### Test Coverage
 
-![Pytest Results](screenshots/07_pytest_results.png)
+- Valid invoice approval
+- Duplicate invoice detection
+- Missing supplier and invoice number
+- VAT calculation and total mismatches
+- Invalid VAT rate
+- API health endpoint
+- Invalid filename rejection
+- Missing invoice handling
+- Previously processed invoice handling
+- Successful file movement
+- Repeated file movement
+- Invalid validation status
 
-Run the test suite using:
+**Latest recorded result: 14 passed in 0.39 seconds.**
+
+![Automated Test Results](screenshots/07_pytest_results.png)
+
+Run all tests:
 
 ```bash
 python -m pytest tests/ -v
 ```
+
 
 ## 10. Installation and Setup
 
