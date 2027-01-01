@@ -157,22 +157,27 @@ Workflow sequence:
 ![Successful Execution](screenshots/06_successful_execution.png)
 
 
+
 ## 9. Automated Testing
 
-The project includes 14 automated tests using pytest, covering invoice validation, API behaviour, file management and error handling.
+The project includes 17 automated tests using pytest, covering
+invoice validation, REST API behaviour, error handling,
+file management, idempotency and input security validation.
 
 | Test Category | Tests | Result |
 |---|---:|---|
 | Invoice validation | 7 | PASS |
-| Flask API and file movement | 7 | PASS |
-| **Total** | **14** | **14 PASSED** |
+| REST API and file management | 10 | PASS |
+| **Total** | **17** | **17 PASSED** |
 
 ### Test Coverage
 
 - Valid invoice approval
 - Duplicate invoice detection
-- Missing supplier and invoice number
-- VAT calculation and total mismatches
+- Missing supplier
+- Missing invoice number
+- Incorrect VAT calculation
+- Incorrect invoice total
 - Invalid VAT rate
 - API health endpoint
 - Invalid filename rejection
@@ -181,12 +186,20 @@ The project includes 14 automated tests using pytest, covering invoice validatio
 - Successful file movement
 - Repeated file movement
 - Invalid validation status
+- Missing request body
+- Unsupported file extension
+- Path traversal rejection
 
-**Latest recorded result: 14 passed in 0.39 seconds.**
+**Latest local test result: 17 passed in 0.41 seconds.**
 
 ![Automated Test Results](screenshots/07_pytest_results.png)
 
-Run all tests:
+### Continuous Integration
+
+GitHub Actions automatically executes the pytest suite
+on pushes and pull requests targeting the main branch.
+
+Run the complete test suite locally:
 
 ```bash
 python -m pytest tests/ -v
